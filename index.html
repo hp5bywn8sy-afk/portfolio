@@ -80,6 +80,7 @@ button:disabled { cursor: default; opacity: .45; }
   border-radius: 7px; filter: drop-shadow(0 14px 24px #0009);
 }
 .selection .button { pointer-events: auto; }
+.project-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .work-controls { position: absolute; inset: auto 10px 22px; display: grid; justify-items: center; gap: 12px; z-index: 4; }
 .work-controls > span { font-size: .76rem; color: var(--muted); }
 .work-index { display: flex; gap: 7px; }
@@ -375,7 +376,10 @@ body.light { color-scheme: light; --bg: #e9ede2; --ink: #23311d; --muted: #4e5d4
       <span id="project-category" class="eyebrow"></span>
       <h2 id="project-name"></h2>
       <figure class="featured-cover"><img id="project-cover" alt="" draggable="false"></figure>
-      <a class="button primary" id="project-link" href="#project/video">查看项目</a>
+      <div class="project-actions">
+        <a class="button primary" id="project-link" href="#project/video">查看项目</a>
+        <a class="button primary" id="project-demo" href="./spaceflow/" target="_blank" rel="noopener" hidden>在线体验 / Try SpaceFlow ↗</a>
+      </div>
     </div>
     <div class="work-controls">
       <div class="work-index" id="work-index" role="group" aria-label="切换项目"></div>
@@ -562,7 +566,11 @@ function updateSelection(index) {
   const item = projects[projectIndex];
   $("#project-name").textContent = item.title;
   $("#project-category").textContent = item.category;
-  $("#project-link").href = projectHash(projectIndex);
+  const projectLink = $("#project-link");
+  const hasDemo = item.id === "spaceflow";
+  projectLink.href = projectHash(projectIndex);
+  projectLink.classList.toggle("primary", !hasDemo);
+  $("#project-demo").hidden = !hasDemo;
   const cover = $("#project-cover");
   cover.src = assetSource(`cover-${projectIndex}`);
   cover.alt = `${item.title}封面`;
@@ -677,14 +685,15 @@ function renderCase(project, index) {
       true,
     )}</figure>`);
   }
-  const prototypeLink = project.id === "video"
-    ? '<a class="button primary" href="#studio">体验交互原型</a>'
-    : "";
+  const prototypeLinks = {
+    video: '<a class="button primary" href="#studio">体验交互原型</a>',
+    spaceflow: '<a class="button primary" href="./spaceflow/" target="_blank" rel="noopener">在线体验 / Try SpaceFlow ↗</a>',
+  };
   $("#reading-body").style.setProperty("--case-accent", project.accent);
   $("#reading-body").innerHTML = `
     <section class="case-intro">
       <div><span class="eyebrow">${project.category}</span><h1 tabindex="-1">${project.title}</h1>
-      <p>${project.summary}</p>${prototypeLink}</div>
+      <p>${project.summary}</p>${prototypeLinks[project.id] ?? ""}</div>
       ${image(`cover-${index}`, `${project.title} 封面`)}
     </section>
     <nav class="case-nav" aria-label="案例章节">${project.chapters.map(([page, label]) =>
