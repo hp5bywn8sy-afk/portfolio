@@ -52,7 +52,7 @@ button:disabled { cursor: default; opacity: .45; }
   background-size: 92px 92px; mask-image: radial-gradient(ellipse, black, transparent 73%);
 }
 .home-intro { position: absolute; z-index: 2; top: 118px; left: clamp(15px, 3vw, 42px); pointer-events: none; }
-.home-intro h1 { font-size: 1.12rem; font-weight: 500; margin: 8px 0; }
+.home-intro h1 { font-size: clamp(1.44rem, 3vw, 2.8rem); font-weight: 700; line-height: 1.14; margin: 8px 0; }
 .orbit { position: absolute; inset: 0; z-index: 0; cursor: grab; }
 .orbit:active { cursor: grabbing; }
 .orbit-card {
@@ -69,7 +69,7 @@ button:disabled { cursor: default; opacity: .45; }
   background: radial-gradient(ellipse, #0a1008 4%, #0a1008ed 53%, #0a100800 76%);
   pointer-events: none;
 }
-.selection h2 { margin: 9px 0 15px; font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.22; letter-spacing: -.04em; }
+.selection h2 { margin: 9px 0 15px; font-size: clamp(1.16rem, 1.85vw, 1.62rem); line-height: 1.22; letter-spacing: -.04em; }
 .featured-cover {
   position: relative;
   width: min(100%, 390px); height: clamp(136px, 34svh, 302px); margin: 0 auto 16px;
@@ -204,6 +204,7 @@ body.light { color-scheme: light; --bg: #e9ede2; --ink: #23311d; --muted: #4e5d4
   .studio-controls { justify-content: center; }
 }
 @media (max-height: 680px) {
+  .home-intro { top: 76px; }
   .selection { top: 50%; }
   .featured-cover { height: clamp(108px, 31svh, 206px); margin-bottom: 11px; }
 }
@@ -219,8 +220,10 @@ body.light { color-scheme: light; --bg: #e9ede2; --ink: #23311d; --muted: #4e5d4
 #prototype-nav { display: grid; gap: 17px; }
 .prototype-group { display: grid; gap: 5px; }
 .prototype-group h2 { margin: 0 0 3px; color: var(--muted); font-size: .81rem; font-weight: 600; }
-.prototype-group a { display: block; font-size: .87rem; border: 1px solid var(--line); border-radius: 7px; padding: 8px 11px; background: #ffffff06; }
+.prototype-group a { display: flex; align-items: baseline; gap: 8px; font-size: .87rem; border: 1px solid var(--line); border-radius: 7px; padding: 8px 11px; background: #ffffff06; }
+.prototype-option { flex: none; font-size: .78em; color: var(--muted); }
 .prototype-group a[aria-current="page"] { border-color: var(--lime); color: var(--lime); background: #cef62f14; }
+.prototype-group a[aria-current="page"] .prototype-option { color: inherit; }
 .device-viewport {
   width: min(100%, 402px, max(220px, calc((100dvh - 235px) * .45995)));
   aspect-ratio: 402 / 874;
@@ -230,11 +233,12 @@ body.light { color-scheme: light; --bg: #e9ede2; --ink: #23311d; --muted: #4e5d4
 }
 #device-canvas { position: absolute; left: 0; top: 0; width: 402px; height: 874px; transform: scale(var(--device-scale, .75)); transform-origin: 0 0; }
 .native-screen {
+  --device-bezel: 10px;
   position: absolute; inset: 0; width: 402px; height: 874px; isolation: isolate;
   border-radius: 50px; overflow: hidden; background: #111; color: white;
   font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
 }
-.native-screen::after { content: ""; position: absolute; z-index: 30; inset: 0; border-radius: 50px; box-shadow: inset 0 0 0 10px #080808; pointer-events: none; }
+.native-screen::after { content: ""; position: absolute; z-index: 30; inset: 0; border-radius: 50px; box-shadow: inset 0 0 0 var(--device-bezel) #080808; pointer-events: none; }
 .native-screen p { margin: 0; color: inherit; line-height: inherit; }
 .native-screen img { user-select: none; }
 .native-screen [hidden] { display: none !important; }
@@ -273,28 +277,21 @@ body.light { color-scheme: light; --bg: #e9ede2; --ink: #23311d; --muted: #4e5d4
   border-radius: 50%; background: #ffffff80;
 }
 .people-pagination button[aria-current]::before { background: white; }
-.native-screen [data-node-id="18:3155"] img {
+.people-avatar img {
   border-radius: 50%; object-fit: cover; border: 1px solid #ffffff9c;
 }
 .fx-side { z-index: 14; }
-.fx-panel { position: absolute; z-index: 24; left: 24px; right: 24px; bottom: 78px; padding: 24px 18px; border-radius: 18px; background: #182019f7; box-shadow: 0 10px 55px #0009; color: white; }
-.fx-panel h3 { margin: 0 0 8px; font-size: 23px; }
-.fx-panel p { font-size: 16px; line-height: 1.5; }
-.fx-panel button { min-height: 44px; border: 1px solid #fff5; border-radius: 8px; background: #ffffff15; margin-top: 16px; padding: 6px 15px; }
-.fx-film { position: absolute; z-index: 8; left: 28px; top: 342px; width: 308px; height: 411px; border-radius: 20px; overflow: hidden; background: #211b16; }
-.fx-film img { width: 100%; height: 100%; object-fit: cover; }
-.fx-film p { position: absolute; inset: auto 0 0; padding: 45px 20px 18px; background: linear-gradient(transparent,#181818f5 70%); font-size: 16px; font-weight: 650; }
-.fx-film.peek { left: 356px; }
+.activity-film-strip { position: absolute; z-index: 8; pointer-events: none; }
+.fx-film { position: absolute; width: 308px; height: 411px; }
 .bird-backdrop, .bird-backdrop > div { position: absolute; inset: 0; background: #243826; }
 .bird-backdrop { isolation: isolate; }
 .bird-backdrop > div { opacity: 0; }
 .bird-backdrop .is-leaving { opacity: 1; z-index: 1; }
 .bird-backdrop .is-current { opacity: 1; z-index: 2; transition: opacity 400ms ease-out; }
-.bird-strip {
-  position: absolute; z-index: 12; border-radius: 60px 0 0 60px; overflow: clip;
-  background: #ffffff26; backdrop-filter: blur(13px); user-select: none;
-}
-.bird-thumbnails { display: flex; gap: 20px; align-items: center; height: 100%; padding-left: 23px; }
+.bird-copy { translate: var(--device-bezel) 0; }
+.bird-strip { position: absolute; z-index: 12; user-select: none; }
+.bird-thumbnail-viewport { position: absolute; inset: 0 var(--device-bezel) 0 22px; overflow: clip; }
+.bird-thumbnails { display: flex; gap: 20px; align-items: center; height: 100%; }
 .bird-thumbnails button {
   position: relative; flex: 0 0 80px; height: 80px; border: 2px solid transparent; border-radius: 50%;
   padding: 0; overflow: hidden; background: #374139; opacity: .76;
@@ -307,8 +304,11 @@ body.light { color-scheme: light; --bg: #e9ede2; --ink: #23311d; --muted: #4e5d4
   content: ""; position: absolute; inset: 8px 0 0; border-radius: 20px;
   backdrop-filter: blur(50px); background: #6d9daf30;
 }
-.itinerary-indicator { position: absolute; z-index: 11; border-radius: 100px; background: #ffffff54; backdrop-filter: blur(10px); pointer-events: none; }
-.itinerary-step { display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; }
+.itinerary-step { display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; isolation: isolate; }
+.itinerary-step[aria-pressed="true"]::before {
+  content: ""; position: absolute; z-index: -1; width: 89px; height: 33px;
+  border-radius: 100px; background: #ffffff54; backdrop-filter: blur(10px); pointer-events: none;
+}
 .itinerary-step > span:first-child {
   font: 17px Impact, sans-serif; display: grid; place-items: center; width: 31px; height: 31px;
   border-radius: 50%; border: 1px solid #ffffffa0;
@@ -350,7 +350,7 @@ body.light { color-scheme: light; --bg: #e9ede2; --ink: #23311d; --muted: #4e5d4
   .studio-top p { margin-top: 5px; }
   .studio-six .studio-layout { grid-template-columns: minmax(0, 1fr); }
   #prototype-nav { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
-  .prototype-group a { padding: 7px 5px; text-align: center; font-size: .73rem; }
+  .prototype-group a { flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 7px 5px; text-align: center; font-size: .73rem; }
   .prototype-group h2 { text-align: center; }
   .studio-six .phone-stage, .studio-six .studio-aside { grid-column: 1; grid-row: auto; }
   .device-viewport { width: min(88vw, 310px); }
@@ -470,6 +470,8 @@ const projects = [
 const $ = (selector) => document.querySelector(selector);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const assetSource = (name) => ASSETS[name] ?? `assets/${name}.webp`;
+const spaceflowDemo = location.protocol === "file:" ? "https://hp5bywn8sy-afk.github.io/portfolio/spaceflow/" : "./spaceflow/";
+$("#project-demo").href = spaceflowDemo;
 const workView = $("#work-view");
 const studioView = $("#studio-view");
 const readingView = $("#reading-view");
@@ -593,23 +595,39 @@ function selectProject(index) {
   if (shortest) stepProjects(shortest);
 }
 
-// A wheel/trackpad gesture advances once. Its momentum events only extend the same gesture.
-function wheelStepper(threshold, advance) {
+// Decaying wheel events belong to the previous stroke even after it commits a step.
+function wheelStepper(threshold, advance, rapidStrokes = false) {
   let offset = 0;
   let previous = -Infinity;
   let consumed = false;
+  let lastStep = -Infinity;
+  let peak = 0;
+  let lastMagnitude = 0;
+  let direction = 0;
   return (delta, time) => {
-    if (time - previous > 220) {
+    const gap = time - previous;
+    const magnitude = Math.abs(delta);
+    const sign = Math.sign(delta);
+    const freshStroke = rapidStrokes && consumed && time - lastStep >= 45 && (
+      (direction !== sign && magnitude >= 8) ||
+      (magnitude >= 10 && (gap >= 95 || (lastMagnitude <= peak * .52 && magnitude >= lastMagnitude * 1.65)))
+    );
+    if (gap > (rapidStrokes ? 160 : 220) || freshStroke) {
       offset = 0;
       consumed = false;
+      peak = 0;
     }
     previous = time;
+    lastMagnitude = magnitude;
+    peak = Math.max(peak, magnitude);
     if (consumed) return;
-    if (Math.sign(offset) !== Math.sign(delta)) offset = 0;
-    offset += Math.sign(delta) * Math.min(Math.abs(delta), threshold);
+    if (Math.sign(offset) !== sign) offset = 0;
+    offset += sign * Math.min(magnitude, threshold);
     if (Math.abs(offset) < threshold) return;
     consumed = true;
-    advance(Math.sign(offset));
+    lastStep = time;
+    direction = sign;
+    advance(sign);
   };
 }
 
@@ -617,7 +635,7 @@ function wheelPixels(delta, mode, pageSize) {
   return delta * (mode === 1 ? 16 : mode === 2 ? pageSize : 1);
 }
 
-const wheelProjects = wheelStepper(86, stepProjects);
+const wheelProjects = wheelStepper(68, stepProjects, true);
 workView.addEventListener("wheel", (event) => {
   if (event.ctrlKey || event.metaKey) return;
   const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
@@ -687,7 +705,7 @@ function renderCase(project, index) {
   }
   const prototypeLinks = {
     video: '<a class="button primary" href="#studio">体验交互原型</a>',
-    spaceflow: '<a class="button primary" href="./spaceflow/" target="_blank" rel="noopener">在线体验 / Try SpaceFlow ↗</a>',
+    spaceflow: `<a class="button primary" href="${spaceflowDemo}" target="_blank" rel="noopener">在线体验 / Try SpaceFlow ↗</a>`,
   };
   $("#reading-body").style.setProperty("--case-accent", project.accent);
   $("#reading-body").innerHTML = `
@@ -702,10 +720,10 @@ function renderCase(project, index) {
 }
 
 const prototypes = [
-  { id: "people-carousel", category: "人物推荐", title: "横滑人物卡", hint: "按住上方作品卡左右拖动，也可以点击两侧预览。头像、标签和关注状态会随人物切换。", initial: 1,
-    items: [["Noah Reed", "用胶片记录散步时遇到的风景。"], ["Ella Brooks", "你有 5 个好友关注了她。"], ["Amara Lane", "分享户外旅途中发现的穿搭灵感。"]] },
+  { id: "people-carousel", category: "人物推荐", title: "横滑人物卡", hint: "左右滑动或点击两侧预览，浏览 Ella Brooks 的不同视频。", initial: 1,
+    items: [["暮色里的鹿群", "Ella Brooks 的户外片段。"], ["山野散步", "Ella Brooks 的旅行片段。"], ["收集秋天", "Ella Brooks 的日常片段。"]] },
   { id: "people-stack", category: "人物推荐", title: "叠放人物卡", hint: "拖动顶层作品卡片切换人物，点心形表达不感兴趣，或点关注。", initial: 1,
-    items: [["生活记录", "把注意力集中在当前作品上。"], ["Ella Brooks", "先看作品，再决定是否关注。"], ["户外创作者", "滑开当前卡片，查看下一位创作者。"]] },
+    items: [["Noah Reed", "用胶片记录散步时遇到的风景。"], ["Ella Brooks", "你有 5 个好友关注了她。"], ["Amara Lane", "分享户外旅途中发现的穿搭灵感。"]] },
   { id: "activity-cards", category: "活动推荐", title: "横滑活动图文卡", hint: "横滑卡片查看环节，也可以点击分段进度直接跳转。", initial: 0,
     items: [["风味品鉴", "在侍酒师带领的风味和传奇之旅中，通过一杯酒探索墨西哥的灵魂。"], ["餐桌故事", "了解风味背后的饮食文化和餐桌传统。"], ["举杯交流", "与同行者分享各自最喜欢的味道。"], ["风味回顾", "回顾这次活动中体验过的不同风味。"]] },
   { id: "activity-immersive", category: "活动推荐", title: "沉浸式活动片段", hint: "点击圆形缩略图或在片段栏横滑，切换背景和活动说明。", initial: 0,
@@ -720,8 +738,7 @@ const canvas = $("#device-canvas");
 const viewport = $("#device-viewport");
 let currentPrototype;
 let stateIndex = 0;
-let followed = new Set();
-const carouselFollowed = new Set();
+const followed = new Set();
 let stateHits = [];
 let updateFrame = () => {};
 const frameNode = (id) => canvas.querySelector(`[data-node-id="18:${id}"]`);
@@ -785,7 +802,7 @@ function setupNav() {
   const root = $("#prototype-nav");
   root.innerHTML = ["人物推荐", "活动推荐", "路线推荐"].map(category => `
     <section class="prototype-group"><h2>${category}</h2>
-      ${prototypes.filter(item => item.category === category).map(item => `<a href="#studio/${item.id}">${item.title}</a>`).join("")}
+      ${prototypes.filter(item => item.category === category).map((item, index) => `<a href="#studio/${item.id}"><span class="prototype-option">方案${index + 1}</span><span>${item.title}</span></a>`).join("")}
     </section>`).join("");
 }
 setupNav();
@@ -878,21 +895,6 @@ function bindSwipe(region, preview = () => {}, cancel = () => preview(0)) {
   };
 }
 
-function details(rect, title, description) {
-  hit(rect, "查看详细", (event) => {
-    const panel = document.createElement("section");
-    panel.className = "fx-panel";
-    panel.setAttribute("aria-label", "活动详情");
-    panel.innerHTML = `<h3>${title}</h3><p>${description}</p><button type="button">返回活动</button>`;
-    canvas.firstElementChild.append(panel);
-    const opener = event.currentTarget;
-    const close = () => { panel.remove(); opener.focus(); };
-    panel.querySelector("button").onclick = close;
-    panel.onkeydown = (key) => { if (key.key === "Escape") close(); };
-    panel.querySelector("button").focus();
-  });
-}
-
 function peopleCarousel() {
   const screen = canvas.firstElementChild;
   const track = document.createElement("div");
@@ -920,23 +922,13 @@ function peopleCarousel() {
     });
   });
   const avatar = frameImage("imgEllipse639");
-  const portraits = [null, avatar.src, assetSource("avatar-amara")];
-  const initials = document.createElement("span");
-  initials.className = "avatar-initials";
-  initials.textContent = "NR";
-  initials.setAttribute("role", "img");
-  initials.setAttribute("aria-label", "Noah Reed的头像");
-  avatar.parentElement.append(initials);
-  const tags = [
-    ["胶片摄影", "慢旅行", "散步"],
-    ["生活记录", "旅行", "穿搭"],
-    ["户外日记", "造型", "摄影"],
-  ];
-  const tagLabels = [3169, 3172, 3175].map(frameNode);
+  const creator = frameNode(3197).textContent.trim();
+  avatar.alt = `${creator}的头像`;
+  avatar.parentElement.classList.add("people-avatar");
   frameNode(3156).hidden = true;
   const pagination = phoneRegion("div", [153, 701, 96, 32], "people-pagination");
   pagination.setAttribute("role", "group");
-  pagination.setAttribute("aria-label", "切换推荐人物");
+  pagination.setAttribute("aria-label", "切换当前创作者的视频");
   const dots = currentPrototype.items.map(([name], index) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -945,43 +937,24 @@ function peopleCarousel() {
     pagination.append(button);
     return button;
   });
-  tagLabels.forEach(label => {
-    label.style.width = "60px";
-    label.style.translate = "-30px 0";
-    label.style.textAlign = "center";
-  });
-  tagLabels.forEach((label, index) => { label.style.left = `${[139, 213, 275][index]}px`; });
   const gesture = swipe([0, 128, 402, 338], delta => move(draggablePosition(delta, 270)), () => move(stateIndex, 280));
-  const previous = hit([10, 7, 52, 320], "上一位创作者", () => setState(stateIndex - 1), "fx-side");
-  const next = hit([342, 7, 52, 320], "下一位创作者", () => setState(stateIndex + 1), "fx-side");
+  const previous = hit([10, 7, 52, 320], "上一条视频", () => setState(stateIndex - 1), "fx-side");
+  const next = hit([342, 7, 52, 320], "下一条视频", () => setState(stateIndex + 1), "fx-side");
   gesture.append(previous, next);
   const follow = hit([80, 627, 250, 50], "关注当前创作者", () => {
-    if (carouselFollowed.has(stateIndex)) carouselFollowed.delete(stateIndex);
-    else carouselFollowed.add(stateIndex);
+    if (followed.has(creator)) followed.delete(creator);
+    else followed.add(creator);
     updateFrame();
   });
   return () => {
     move(stateIndex, 390);
     previous.hidden = stateIndex === 0;
-    next.hidden = stateIndex === portraits.length - 1;
-    avatar.hidden = !portraits[stateIndex];
-    initials.hidden = !avatar.hidden;
-    if (!avatar.hidden) avatar.src = portraits[stateIndex];
-    avatar.alt = `${currentPrototype.items[stateIndex][0]}的头像`;
-    const info = [[3197, currentPrototype.items[stateIndex][0]], [3111, stateIndex === 1 ? "你有5个好友关注了她" : "为你推荐"]];
-    for (const [id, value] of info) {
-      const label = frameNode(id);
-      label.textContent = value;
-      label.style.left = "0";
-      label.style.width = "402px";
-      label.style.textAlign = "center";
-    }
-    tagLabels.forEach((label, index) => { label.textContent = tags[stateIndex][index]; });
+    next.hidden = stateIndex === cards.length - 1;
     dots.forEach((dot, index) => {
       if (index === stateIndex) dot.setAttribute("aria-current", "true");
       else dot.removeAttribute("aria-current");
     });
-    const active = carouselFollowed.has(stateIndex);
+    const active = followed.has(creator);
     const followText = frameNode(3165);
     followText.textContent = active ? "已关注" : "关注";
     followText.style.left = "80px";
@@ -1046,10 +1019,20 @@ function peopleStack() {
   const followText = frameNode(3084);
   const nameText = frameNode(3076);
   const reasonText = frameNode(3086);
+  const avatar = frameNode(3074).querySelector("img");
+  const portraits = [null, avatar.src, ASSETS["avatar-amara"]];
+  const initials = document.createElement("span");
+  initials.className = "avatar-initials";
+  initials.textContent = "NR";
+  initials.setAttribute("role", "img");
+  initials.setAttribute("aria-label", "Noah Reed的头像");
+  avatar.parentElement.classList.add("people-avatar");
+  avatar.parentElement.append(initials);
   const bounds = [141, 671, 184, 50];
   const follow = hit(bounds, "关注当前创作者", () => {
-    if (followed.has(stateIndex)) followed.delete(stateIndex);
-    else followed.add(stateIndex);
+    const [name] = currentPrototype.items[stateIndex];
+    if (followed.has(name)) followed.delete(name);
+    else followed.add(name);
     updateFrame();
   });
   hit([80, 671, 50, 50], "不感兴趣，切换人物", () => {
@@ -1074,6 +1057,13 @@ function peopleStack() {
       paint(1, 680);
     }
     const [name] = currentPrototype.items[stateIndex];
+    const portrait = portraits[stateIndex];
+    avatar.hidden = !portrait;
+    initials.hidden = Boolean(portrait);
+    if (portrait) {
+      avatar.src = portrait;
+      avatar.alt = `${name}的头像`;
+    }
     nameText.textContent = name;
     nameText.style.left = "0";
     nameText.style.width = "402px";
@@ -1082,7 +1072,7 @@ function peopleStack() {
     reasonText.style.left = "0";
     reasonText.style.width = "402px";
     reasonText.style.textAlign = "center";
-    const active = followed.has(stateIndex);
+    const active = followed.has(name);
     followText.textContent = active ? "已关注" : "关注";
     followText.style.left = `${bounds[0]}px`;
     followText.style.width = `${bounds[2]}px`;
@@ -1092,51 +1082,60 @@ function peopleStack() {
 }
 
 function activityCards() {
-  const source1 = frameImage("imgRectangle293030974").src;
-  const source2 = frameImage("imgRectangle293030975").src;
-  const strip = phoneRegion("div", [0, 0, 402, 874], "");
-  strip.style.position = "absolute";
-  strip.style.zIndex = "8";
-  for (const id of [3363, 3367]) frameNode(id).hidden = true;
-  const photos = [source1, source2, assetSource("toast"), source1];
-  const cards = photos.map((source, index) => {
-    const card = document.createElement("div");
+  const templates = [3363, 3367].map(frameNode);
+  const strip = phoneRegion("div", [0, 0, 402, 874], "activity-film-strip");
+  const cards = currentPrototype.items.map(([, description], index) => {
+    const card = document.createElement("article");
     card.className = "fx-film";
-    card.style.left = `${28 + 328 * index}px`;
-    card.innerHTML = `<img alt="" draggable="false" src="${source}"><p>${currentPrototype.items[index][1]}</p>`;
+    const template = templates[index === 1 ? 1 : 0];
+    const [originX, originY] = [parseFloat(template.style.left), parseFloat(template.style.top)];
+    const [photo, shade, copy] = [...template.children].map(node => {
+      const clone = node.cloneNode(true);
+      clone.removeAttribute("data-node-id");
+      clone.style.left = `${parseFloat(node.style.left) - originX}px`;
+      clone.style.top = `${parseFloat(node.style.top) - originY}px`;
+      return clone;
+    });
+    card.style.left = `${parseFloat(templates[0].style.left) + 328 * index}px`;
+    card.style.top = `${originY}px`;
+    if (index === 2) photo.firstElementChild.replaceChildren(photoElement("toast"));
+    copy.textContent = description;
+    card.append(photo, shade, copy);
     strip.append(card);
     return card;
   });
-  const move = (distance = 0) => {
-    strip.style.transition = distance || reducedMotion.matches ? "none" : "transform 320ms cubic-bezier(.2,.75,.2,1)";
-    strip.style.transform = `translateX(${-328 * stateIndex + distance}px)`;
-  };
-  swipe([20, 340, 382, 416], move);
+  templates.forEach(template => template.remove());
+  const move = motion(stateIndex, position => { strip.style.transform = `translateX(${-328 * position}px)`; });
+  swipe([20, 340, 382, 416], delta => move(draggablePosition(delta, 328)), () => move(stateIndex, 250));
   addStateHits([0, 1, 2, 3].map(index => [18 + index * 92, 263, 82, 38]));
-  stateHits.forEach(button => button.classList.add("fx-progress"));
-  details([108, 203, 186, 53], "墨西哥烈酒之旅", "先了解活动主题，再滑动图文卡浏览不同环节。");
   return () => {
-    move();
+    move(stateIndex, 320);
     cards.forEach((card, index) => card.setAttribute("aria-hidden", String(index !== stateIndex)));
     [3397, 3398, 3399, 3400].forEach((id, index) => {
       const bar = frameNode(id);
       bar.style.background = index === stateIndex ? "white" : "#ffffff42";
       bar.style.height = index === stateIndex ? "4px" : "3px";
+      bar.style.top = index === stateIndex ? "282px" : "283px";
     });
   };
 }
 
 function immersiveActivity() {
-  const strip = phoneRegion("div", [36, 525, 366, 120], "bird-strip fx-swipe");
+  const strip = phoneRegion("div", [37, 525, 365, 120], "bird-strip fx-swipe");
   strip.setAttribute("role", "group");
   strip.setAttribute("aria-label", "观鸟片段，左右拖动切换");
+  const clip = document.createElement("div");
+  clip.className = "bird-thumbnail-viewport";
   const track = document.createElement("div");
   track.className = "bird-thumbnails";
-  strip.append(track);
+  clip.append(track);
+  strip.append(clip);
   const backdrop = document.createElement("div");
   backdrop.className = "bird-backdrop";
   frameNode(3411).replaceWith(backdrop);
+  canvas.firstElementChild.insertBefore(frameNode(3432), strip);
   frameNode(3431).remove();
+  [3459, 3460, 3461, 3463, 3464, 3469, 3470, 3476, 3477].forEach(id => frameNode(id).classList.add("bird-copy"));
   frameNode(3463).textContent = "悉尼 · 世纪公园";
   const scenes = [
     ["bird-robin", "60% center", "60% 48%"],
@@ -1160,10 +1159,9 @@ function immersiveActivity() {
     return button;
   });
   const slide = motion(stateIndex, (position) => {
-    track.style.transform = `translateX(${-clamp(position * 40, -17, 137)}px)`;
+    track.style.transform = `translateX(${-clamp(position * 100 / (scenes.length - 1), 0, 100)}px)`;
   });
   bindSwipe(strip, delta => slide(draggablePosition(delta, 165)), () => slide(stateIndex, 260));
-  details([20, 305, 186, 53], "与悉尼鸟类俱乐部一起观鸟", "地点：悉尼。时长约 6 小时 30 分钟。点击圆形缩略图可以预览不同环节。");
   let previous = stateIndex;
   backgrounds[previous].classList.add("is-current");
   return () => {
@@ -1189,7 +1187,6 @@ function itinerary() {
   const cardParts = [3634, 3638, 3640, 3641].map(frameNode);
   cardParts.forEach(node => node.remove());
   const track = phoneRegion("div", [0, 0, 402, 874], "itinerary-track");
-  const marker = phoneRegion("div", [0, 0, 89, 33], "itinerary-indicator");
   const points = [[80.5, 270.5], [209.5, 248.5], [324.5, 273.5]];
   const stages = ["集合", "游船", "漫步"];
   const photoKeys = ["seine-boat", "34f8a84608279389.png", "seine-walk"];
@@ -1227,12 +1224,6 @@ function itinerary() {
       card.style.opacity = Math.max(0, 1 - distance);
       card.style.zIndex = 9 - Math.min(8, Math.round(distance * 4));
     });
-    const point = clamp(position, 0, points.length - 1);
-    const left = Math.min(Math.floor(point), points.length - 2);
-    const fraction = point - left;
-    const x = mix(points[left][0], points[left + 1][0], fraction);
-    const y = mix(points[left][1], points[left + 1][1], fraction) - 4 * Math.sin(fraction * Math.PI);
-    marker.style.transform = `translate(${x - 44.5}px, ${y - 16.5}px)`;
   });
   swipe([10, 321, 382, 315], delta => slide(draggablePosition(delta, 244)), () => slide(stateIndex, 280));
   return () => {
