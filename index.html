@@ -1182,8 +1182,8 @@ function immersiveActivity() {
 
 function itinerary() {
   if (ASSETS["seine-boat"]) frameNode(3573).querySelector("img").src = ASSETS["seine-boat"];
-  const markerIds = [3601, 3602, 3604, 3605, 3606, 3607, 3608];
-  markerIds.forEach(id => frameNode(id).remove());
+  const staticLayers = [3601, 3602, 3604, 3605, 3606, 3607, 3608, 3632, 3633];
+  staticLayers.forEach(id => frameNode(id).remove());
   const cardParts = [3634, 3638, 3640, 3641].map(frameNode);
   cardParts.forEach(node => node.remove());
   const track = phoneRegion("div", [0, 0, 402, 874], "itinerary-track");
