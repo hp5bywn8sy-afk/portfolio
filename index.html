@@ -378,7 +378,7 @@ body.light { color-scheme: light; --bg: #e9ede2; --ink: #23311d; --muted: #4e5d4
       <figure class="featured-cover"><img id="project-cover" alt="" draggable="false"></figure>
       <div class="project-actions">
         <a class="button primary" id="project-link" href="#project/video">查看项目</a>
-        <a class="button primary" id="project-demo" href="./spaceflow/" target="_blank" rel="noopener" hidden>在线体验 / Try SpaceFlow ↗</a>
+        <a class="button primary" id="project-demo" target="_blank" rel="noopener" hidden></a>
       </div>
     </div>
     <div class="work-controls">
@@ -453,6 +453,7 @@ const projects = [
     summary: "在正式评审前，结合设计规范、产品 PRD 和前端标准定位候选问题。设计师逐条确认后，将问题和修改依据整理成可追溯的报告。",
     chapters: [[32, "协作链路"], [34, "多源走查"], [36, "人工确认"], [37, "报告与复盘"]],
     pages: [32, 38],
+    demo: { path: "prism/index.html", label: "体验设计评审 ↗" },
     accent: "#8ab9ff",
   },
   {
@@ -462,6 +463,7 @@ const projects = [
     summary: "把用户旅程设计引入建筑空间：用共享节点连接图纸、参观动线、预期情绪和感官信息，再将同一套信息用于故事板与分析展板。",
     chapters: [[40, "产品机会"], [41, "节点数据"], [42, "四区联动"], [43, "旅程预览"], [44, "交付与实现"]],
     pages: [40, 45],
+    demo: { path: "spaceflow/", label: "在线体验 / Try SpaceFlow ↗" },
     accent: "#f1cc83",
   },
   {
@@ -480,8 +482,7 @@ const projects = [
 const $ = (selector) => document.querySelector(selector);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const assetSource = (name) => ASSETS[name] ?? `assets/${name}.webp`;
-const spaceflowDemo = location.protocol === "file:" ? "https://hp5bywn8sy-afk.github.io/portfolio/spaceflow/" : "./spaceflow/";
-$("#project-demo").href = spaceflowDemo;
+const demoBase = location.protocol === "file:" ? "https://hp5bywn8sy-afk.github.io/portfolio/" : "./";
 const workView = $("#work-view");
 const studioView = $("#studio-view");
 const readingView = $("#reading-view");
@@ -579,10 +580,14 @@ function updateSelection(index) {
   $("#project-name").textContent = item.title;
   $("#project-category").textContent = item.category;
   const projectLink = $("#project-link");
-  const hasDemo = item.id === "spaceflow";
+  const demoLink = $("#project-demo");
   projectLink.href = projectHash(projectIndex);
-  projectLink.classList.toggle("primary", !hasDemo);
-  $("#project-demo").hidden = !hasDemo;
+  projectLink.classList.toggle("primary", !item.demo);
+  demoLink.hidden = !item.demo;
+  if (item.demo) {
+    demoLink.href = demoBase + item.demo.path;
+    demoLink.textContent = item.demo.label;
+  }
   const cover = $("#project-cover");
   cover.src = assetSource(`cover-${projectIndex}`);
   cover.alt = `${item.title}封面`;
@@ -713,15 +718,17 @@ function renderCase(project) {
       true,
     )}</figure>`);
   }
-  const prototypeLinks = {
-    video: '<a class="button primary" href="#studio">体验交互原型</a>',
-    spaceflow: `<a class="button primary" href="${spaceflowDemo}" target="_blank" rel="noopener">在线体验 / Try SpaceFlow ↗</a>`,
-  };
+  let prototypeLink = "";
+  if (project.demo) {
+    prototypeLink = `<a class="button primary" href="${demoBase + project.demo.path}" target="_blank" rel="noopener">${project.demo.label}</a>`;
+  } else if (project.id === "video") {
+    prototypeLink = '<a class="button primary" href="#studio">体验交互原型</a>';
+  }
   $("#reading-body").style.setProperty("--case-accent", project.accent);
   $("#reading-body").innerHTML = `
     <section class="case-intro">
       <div><span class="eyebrow">${project.category}</span><h1 tabindex="-1">${project.title}</h1>
-      <p>${project.summary}</p>${prototypeLinks[project.id] ?? ""}</div>
+      <p>${project.summary}</p>${prototypeLink}</div>
       ${image(project.coverPage ?? `page-${String(start - 1).padStart(2, "0")}`, `${project.title} 封面`)}
     </section>
     <nav class="case-nav" aria-label="案例章节">${project.chapters.map(([page, label]) =>

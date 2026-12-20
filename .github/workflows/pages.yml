@@ -24,6 +24,7 @@ jobs:
           cp index.html public/index.html
           cp -R assets public/assets
           cp -R spaceflow public/spaceflow
+          cp -R prism public/prism
           touch public/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
